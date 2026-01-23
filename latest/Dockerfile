@@ -6,7 +6,7 @@ RUN apk add nodejs-22-* bash git
 RUN git clone -b v3 https://github.com/pufferpanel/pufferpanel /tmp/pufferpanel
 
 WORKDIR /build
-COPY /tmp/pufferpanel/client .
+RUN cp -r /tmp/pufferpanel/client .
 
 RUN rm -rf /build/*/node_modules/ && \
     rm -rf /build/*/dist/
@@ -39,7 +39,8 @@ RUN mkdir /pufferpanel && \
 WORKDIR /build/pufferpanel
 
 
-COPY /tmp/pufferpanel/go.mod /tmp/pufferpanel/go.sum ./
+RUN cp -r /tmp/pufferpanel/go.mod ./
+RUN cp -r /tmp/pufferpanel/go.sum  ./
 RUN go mod download && go mod verify
 
 COPY . .
