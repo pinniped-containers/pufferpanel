@@ -3,7 +3,7 @@
 ###
 FROM cgr.dev/chainguard/wolfi-base:latest AS node
 RUN apk add nodejs-22-* bash git
-RUN git clone https://github.com/pufferpanel/pufferpanel /tmp/puffferpanel
+RUN git clone -b v3 https://github.com/pufferpanel/pufferpanel /tmp/puffferpanel
 
 WORKDIR /build
 COPY /tmp/pufferpanel/client .
@@ -39,7 +39,7 @@ RUN mkdir /pufferpanel && \
 WORKDIR /build/pufferpanel
 
 
-COPY /tmp/pufferpanel/go.mod go.sum ./
+COPY /tmp/pufferpanel/go.mod /tmp/pufferpanel/go.sum ./
 RUN go mod download && go mod verify
 
 COPY . .
