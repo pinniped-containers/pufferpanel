@@ -91,3 +91,5 @@ WORKDIR /var/lib/pufferpanel
 RUN /pufferpanel/bin/pufferpanel db upgrade
 
 ENTRYPOINT ["sh", "/pufferpanel/bin/entrypoint.sh"]
+COPY --from=ghcr.io/pinniped-containers/hardened_malloc:latest /install /usr/local/lib/
+ENV LD_PRELOAD="/usr/local/lib/libhardened_malloc.so"
