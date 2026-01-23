@@ -2,7 +2,7 @@
 # Builder container
 ###
 FROM cgr.dev/chainguard/wolfi-base:latest AS node
-RUN apk add nodejs-22-* bash
+RUN apk add nodejs-22-* bash git
 
 WORKDIR /build
 COPY client .
@@ -37,7 +37,9 @@ RUN mkdir /pufferpanel && \
 
 WORKDIR /build/pufferpanel
 
-COPY go.mod go.sum ./
+RUN git clone https://github.com/pufferpanel/pufferpanel /tmp/puffferpanel
+
+COPY /tmp/pufferpanel/go.mod go.sum ./
 RUN go mod download && go mod verify
 
 COPY . .
