@@ -2,7 +2,7 @@
 # Builder container
 ###
 FROM cgr.dev/chainguard/wolfi-base:latest AS node
-RUN apk add nodejs-22-* bash git
+RUN apk update && apk add nodejs-22-* bash git
 RUN git clone -b v3 https://github.com/pufferpanel/pufferpanel /tmp/pufferpanel
 
 WORKDIR /build
